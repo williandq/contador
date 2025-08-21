@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contador desde nuestra noche especial</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 100vh;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    .contador {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 5px 20px rgba(0,0,0,0.5);
+      margin-bottom: 30px;
+    }
+    .contador h1 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    .tiempo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      line-height: 1.6;
+    }
+    .botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .botones button {
+      background: #2563eb;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .botones button:hover {
+      background: #1e40af;
+    }
+    #imagen {
+      margin-top: 20px;
+      max-width: 90%;
+      max-height: 500px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="contador">
+    <h1>Tiempo transcurrido desde<br>Nuestra noche especial</h1>
+    <div class="tiempo" id="tiempo"></div>
+  </div>
+
+  <div class="botones" id="botones"></div>
+
+  <img id="imagen" src="" alt="Imagen del año">
+
+  <script>
+    function actualizarContador() {
+      const inicio = new Date("2012-11-21T23:00:00");
+      const ahora = new Date();
+
+      let años = ahora.getFullYear() - inicio.getFullYear();
+      let meses = ahora.getMonth() - inicio.getMonth();
+      let dias = ahora.getDate() - inicio.getDate();
+
+      if (dias < 0) {
+        meses--;
+        const mesAnterior = new Date(ahora.getFullYear(), ahora.getMonth(), 0).getDate();
+        dias += mesAnterior;
+      }
+      if (meses < 0) {
+        años--;
+        meses += 12;
+      }
+
+      // Diferencia exacta en milisegundos
+      const diff = ahora - inicio;
+      const segundos = Math.floor(diff / 1000);
+      const minutos = Math.floor(segundos / 60);
+      const horas = Math.floor(minutos / 60);
+      const totalDias = Math.floor(horas / 24);
+
+      const segRest = segundos % 60;
+      const minRest = minutos % 60;
+      const hrsRest = horas % 24;
+
+      document.getElementById("tiempo").textContent =
+        `${años} años, ${meses} meses, ${dias} días\n` +
+        `(${totalDias} días en total, ${hrsRest} horas, ${minRest} minutos, ${segRest} segundos)`;
+    }
+
+    setInterval(actualizarContador, 1000);
+    actualizarContador();
+
+    // Crear botones de años
+    const contenedorBotones = document.getElementById("botones");
+    const img = document.getElementById("imagen");
+    const añoActual = new Date().getFullYear();
+
+    for (let año = 2012; año <= añoActual; año++) {
+      const btn = document.createElement("button");
+      btn.textContent = año;
+      btn.onclick = () => {
+        img.src = `imagenes/${año}.jpg`;
+        img.style.display = "block";
+      };
+      contenedorBotones.appendChild(btn);
+    }
+  </script>
+</body>
+</html>
